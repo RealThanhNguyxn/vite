@@ -18,7 +18,11 @@ export default defineConfig(({ isPreview }) => ({
       enforce: 'post',
     },
   ],
+  worker: {
+    format: 'es',
+  },
   build: {
     outDir: 'dist/no-polyfills',
+    manifest: true,
   },
 }))

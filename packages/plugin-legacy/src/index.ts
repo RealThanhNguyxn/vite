@@ -587,6 +587,8 @@ function viteLegacyPlugin(options: Options = {}): Plugin[] {
       _config.isOutputOptionsForLegacyChunks = (
         opts: Rollup.NormalizedOutputOptions,
       ): boolean => outputOptionsForLegacyChunks.has(opts)
+      // @ts-expect-error is readonly but should be injected here
+      _config.renderModernChunks = genModern
     },
 
     async renderChunk(raw, chunk, opts, { chunks }) {

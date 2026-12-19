@@ -888,7 +888,10 @@ export function webWorkerPlugin(config: ResolvedConfig): Plugin {
 
     generateBundle(opts, bundle) {
       // to avoid emitting duplicate assets for modern build and legacy build
-      if (this.environment.config.isOutputOptionsForLegacyChunks?.(opts)) {
+      if (
+        this.environment.config.isOutputOptionsForLegacyChunks?.(opts) &&
+        this.environment.config.renderModernChunks !== false
+      ) {
         return
       }
       const cache = getWorkerOutput(this.environment)

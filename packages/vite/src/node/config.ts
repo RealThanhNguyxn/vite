@@ -779,6 +779,8 @@ export interface ResolvedConfig extends Readonly<
     isOutputOptionsForLegacyChunks?(
       outputOptions: NormalizedOutputOptions,
     ): boolean
+    /** @internal injected by legacy plugin */
+    renderModernChunks?: boolean
     /**
      * The token to connect to the WebSocket server from browsers.
      *
